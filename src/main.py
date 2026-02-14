@@ -1,25 +1,40 @@
 import flet as ft
 
+from views.home.view import inicio_view
+from views.operations.view import operaciones_view
+from views.balance.view import saldos_view
+from views.inventory.view import inventario_view
+from navigation import build_navigation
+
 
 def main(page: ft.Page):
-    counter = ft.Text("0", size=50, data=0)
+    page.title = "EMCO"
 
-    def increment_click(e):
-        counter.data += 1
-        counter.value = str(counter.data)
+    # Crear vistas
+    views = [
+        inicio_view(),
+        operaciones_view(),
+        saldos_view(),
+        inventario_view(),
+    ]
 
-    page.floating_action_button = ft.FloatingActionButton(
-        icon=ft.Icons.ADD, on_click=increment_click
-    )
-    page.add(
-        ft.SafeArea(
-            expand=True,
-            content=ft.Container(
-                content=counter,
-                alignment=ft.Alignment.CENTER,
-            ),
-        )
-    )
+    # Contenedor central
+    content = ft.Column(expand=True)
+
+    # Cambio de navegación
+    def nav_change(e):
+        index = e.control.selected_index
+        content.controls.clear()
+        content.controls.append(views[index])
+        page.update()
+
+    # Navegación
+    page.navigation_bar = build_navigation(nav_change)
+
+    # Vista inicial
+    content.controls.append(views[0])
+    page.add(content)
 
 
-ft.run(main)
+if __name__ == "__main__":
+    ft.run(main)
