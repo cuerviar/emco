@@ -5,16 +5,14 @@ def leer_sheet():
     service = get_service()
     sheet = service.spreadsheets()
 
-    result = (
-        sheet.values()
-        .get(
-            spreadsheetId="1MGDCsotwT1MSFrxIqf0MT81zEe-umQ41tDSBr3IlJx0",
-            range="hoja1!A1:C3",
-        )
-        .execute()
+    request = sheet.values().get(
+        spreadsheetId="1MGDCsotwT1MSFrxIqf0MT81zEe-umQ41tDSBr3IlJx0",
+        range="hoja1!A:C",
     )
 
-    return result.get("values", [])
+    response = request.execute()
+
+    return response
 
 
 def agregar_nueva_fila():
