@@ -30,7 +30,7 @@ def main(page: ft.Page):
 
     def ir_item_new(e):
         content.controls.clear()
-        content.controls.append(view_item_new(ir_item_list=ir_item_list))
+        content.controls.append(view_item_new(ir_item_list=ir_item_list, page=page))
         page.update()
 
     views = [
